@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 漢堡塗醬大師 - 兒童繪畫遊戲</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #8B4513;
+            text-shadow: 3px 3px 0 #fff, -1px -1px 0 #fff;
+            margin-bottom: 10px;
+            text-align: center;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #A0522D;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Hamburger Display Area */
+        .burger-stage {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Top Bun */
+        .top-bun {
+            position: absolute;
+            top: 0;
+            width: 320px;
+            height: 120px;
+            background: linear-gradient(180deg, #D2691E 0%, #CD853F 30%, #DEB887 100%);
+            border-radius: 160px 160px 20px 20px;
+            z-index: 100;
+            transition: top 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow:
+                inset 0 -15px 30px rgba(0, 0, 0, 0.15),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .top-bun::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50px;
+            width: 15px;
+            height: 12px;
+            background: #FFFACD;
+            border-radius: 50%;
+            box-shadow:
+                40px 5px 0 #FFFACD,
+                80px -3px 0 8px #FFFACD,
+                130px 8px 0 5px #FFFACD,
+                170px 3px 0 #FFFACD,
+                60px 25px 0 6px #FFFACD,
+                110px 20px 0 #FFFACD,
+                150px 28px 0 8px #FFFACD;
+        }
+
+        .top-bun.closed {
+            top: 125px;
+        }
+
+        /* Burger Ingredients Layer */
+        .ingredients-layer {
+            position: absolute;
+            top: 135px;
+            width: 330px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 50;
+        }
+
+        /* Lettuce */
+        .lettuce {
+            width: 340px;
+            height: 35px;
+            background: linear-gradient(90deg,
+                    #228B22 0%, #32CD32 15%, #228B22 30%,
+                    #32CD32 45%, #228B22 60%, #32CD32 75%,
+                    #228B22 90%, #32CD32 100%);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            clip-path: polygon(0% 50%, 5% 20%, 10% 60%, 15% 30%, 20% 70%, 25% 25%,
+                    30% 65%, 35% 35%, 40% 75%, 45% 20%, 50% 60%, 55% 30%,
+                    60% 70%, 65% 25%, 70% 65%, 75% 35%, 80% 75%, 85% 20%,
+                    90% 60%, 95% 30%, 100% 50%, 100% 100%, 0% 100%);
+        }
+
+        /* Tomato Slice */
+        .tomato {
+            width: 300px;
+            height: 22px;
+            background: linear-gradient(180deg, #FF6347 0%, #DC143C 50%, #B22222 100%);
+            border-radius: 10px;
+            margin-top: -5px;
+            box-shadow:
+                inset 0 -3px 8px rgba(0, 0, 0, 0.2),
+                0 3px 6px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .tomato::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 20px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 200, 200, 0.6);
+            border-radius: 50%;
+            box-shadow:
+                30px 2px 0 6px rgba(255, 200, 200, 0.5),
+                70px -1px 0 4px rgba(255, 200, 200, 0.6),
+                110px 2px 0 5px rgba(255, 200, 200, 0.5),
+                150px 0 0 7px rgba(255, 200, 200, 0.6),
+                190px 2px 0 4px rgba(255, 200, 200, 0.5),
+                230px -1px 0 6px rgba(255, 200, 200, 0.6);
+        }
+
+        /* Cheese */
+        .cheese {
+            width: 320px;
+            height: 20px;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+            margin-top: -3px;
+            position: relative;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .cheese::before,
+        .cheese::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 18px solid #FFA500;
+        }
+
+        .cheese::before {
+            left: 30px;
+        }
+
+        .cheese::after {
+            right: 30px;
+        }
+
+        /* Extra cheese drips */
+        .cheese-drip {
+            position: absolute;
+            bottom: -12px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 14px solid #FFA500;
+        }
+
+        .cheese-drip:nth-child(1) {
+            left: 100px;
+        }
+
+        .cheese-drip:nth-child(2) {
+            left: 180px;
+            bottom: -10px;
+        }
+
+        /* Patty */
+        .patty {
+            width: 310px;
+            height: 45px;
+            background: linear-gradient(180deg, #5D3A1A 0%, #8B4513 30%, #654321 70%, #3D2314 100%);
+            border-radius: 15px;
+            margin-top: 8px;
+            box-shadow:
+                inset 0 5px 15px rgba(255, 255, 255, 0.1),
+                inset 0 -8px 15px rgba(0, 0, 0, 0.3),
+                0 6px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        /* Patty texture */
+        .patty::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 15px;
+            width: 280px;
+            height: 25px;
+            background: repeating-linear-gradient(90deg,
+                    transparent 0px,
+                    transparent 8px,
+                    rgba(0, 0, 0, 0.1) 8px,
+                    rgba(0, 0, 0, 0.1) 10px);
+            border-radius: 10px;
+        }
+
+        /* Onion rings decoration */
+        .onion {
+            position: absolute;
+            top: 10px;
+            width: 25px;
+            height: 25px;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .onion:nth-of-type(1) {
+            left: 40px;
+        }
+
+        .onion:nth-of-type(2) {
+            left: 140px;
+            top: 8px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .onion:nth-of-type(3) {
+            left: 240px;
+            top: 12px;
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Canvas (Bottom Bun with sauce) */
+        #sauceCanvas {
+            position: absolute;
+            top: 250px;
+            border-radius: 20px 20px 100px 100px;
+            cursor: crosshair;
+            touch-action: none;
+            box-shadow:
+                inset 0 15px 30px rgba(255, 255, 255, 0.2),
+                0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Sauce Palette */
+        .sauce-palette {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .sauce-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sauce-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .sauce-btn.active {
+            transform: scale(1.2);
+            border-color: #333;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8), 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sauce-btn.ketchup {
+            background: linear-gradient(135deg, #FF6347 0%, #DC143C 100%);
+        }
+
+        .sauce-btn.mustard {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+
+        .sauce-btn.mayo {
+            background: linear-gradient(135deg, #FFFEF0 0%, #F5DEB3 100%);
+        }
+
+        .sauce-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8B4513;
+            white-space: nowrap;
+        }
+
+        /* Brush Size Control */
+        .brush-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .brush-control label {
+            font-weight: 700;
+            color: #8B4513;
+        }
+
+        .brush-slider {
+            width: 150px;
+            height: 8px;
+            -webkit-appearance: none;
+            background: linear-gradient(90deg, #DEB887, #8B4513);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .brush-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border-radius: 50%;
+            border: 3px solid #8B4513;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .game-btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+
+        .btn-finish:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #FF7043 0%, #E64A19 100%);
+            color: white;
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 112, 67, 0.4);
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, #42A5F5 0%, #1976D2 100%);
+            color: white;
+            display: none;
+        }
+
+        .btn-new:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(66, 165, 245, 0.4);
+        }
+
+        .btn-new.show {
+            display: inline-block;
+        }
+
+        /* Celebration Animation */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* Message popup */
+        .message-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            padding: 40px 60px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 500;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .message-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .message-popup h2 {
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .message-popup p {
+            font-size: 1.3rem;
+            color: #A0522D;
+        }
+
+        .message-popup .emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* Decorative elements */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2.5rem;
+            animation: float 4s ease-in-out infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .floating-emoji:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-emoji:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        .floating-emoji:nth-child(3) {
+            bottom: 15%;
+            left: 3%;
+            animation-delay: 2s;
+        }
+
+        .floating-emoji:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Instructions */
+        .instructions {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions p {
+            color: #8B4513;
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .instructions .step {
+            display: inline-block;
+            background: #FFE4B5;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 3px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 550px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .burger-stage {
+                height: 450px;
+            }
+
+            .top-bun {
+                width: 260px;
+                height: 100px;
+            }
+
+            .top-bun.closed {
+                top: 110px;
+            }
+
+            .ingredients-layer {
+                top: 100px;
+                width: 270px;
+            }
+
+            .lettuce {
+                width: 280px;
+                height: 28px;
+            }
+
+            .tomato {
+                width: 240px;
+                height: 18px;
+            }
+
+            .cheese {
+                width: 260px;
+                height: 16px;
+            }
+
+            .patty {
+                width: 250px;
+                height: 35px;
+            }
+
+            #sauceCanvas {
+                top: 300px;
+            }
+
+            .sauce-btn {
+                width: 50px;
+                height: 50px;
+            }
+
+            .game-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating decorative emojis -->
+    <div class="floating-emoji">🍔</div>
+    <div class="floating-emoji">🍟</div>
+    <div class="floating-emoji">🥤</div>
+    <div class="floating-emoji">⭐</div>
+
+    <h1>🍔 漢堡塗醬大師 🎨</h1>
+    <p class="subtitle">發揮創意，在漢堡上畫出你最愛的圖案！</p>
+
+    <div class="instructions">
+        <p><span class="step">1️⃣</span> 選擇你喜歡的醬料顏色</p>
+        <p><span class="step">2️⃣</span> 在漢堡上自由塗鴉</p>
+        <p><span class="step">3️⃣</span> 完成後按「蓋上漢堡」看精彩動畫！</p>
+    </div>
+
+    <div class="game-container">
+        <div class="burger-stage">
+            <div class="top-bun" id="topBun"></div>
+
+            <!-- Burger Ingredients -->
+            <div class="ingredients-layer">
+                <div class="lettuce"></div>
+                <div class="tomato"></div>
+                <div class="cheese">
+                    <div class="cheese-drip"></div>
+                    <div class="cheese-drip"></div>
+                </div>
+                <div class="patty">
+                    <div class="onion"></div>
+                    <div class="onion"></div>
+                    <div class="onion"></div>
+                </div>
+            </div>
+
+            <canvas id="sauceCanvas" width="320" height="100"></canvas>
+        </div>
+
+        <!-- Sauce Palette -->
+        <div class="sauce-palette">
+            <button class="sauce-btn ketchup active" data-color="#DC143C" title="番茄醬">
+                <span class="sauce-label">番茄醬</span>
+            </button>
+            <button class="sauce-btn mustard" data-color="#FFD700" title="芥末醬">
+                <span class="sauce-label">芥末醬</span>
+            </button>
+            <button class="sauce-btn mayo" data-color="#F5F5DC" title="美乃滋">
+                <span class="sauce-label">美乃滋</span>
+            </button>
+        </div>
+
+        <!-- Brush Size -->
+        <div class="brush-control">
+            <label>🖌️ 畫筆大小：</label>
+            <input type="range" class="brush-slider" id="brushSize" min="5" max="40" value="15">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="game-btn btn-finish" id="finishBtn">✨ 蓋上漢堡！</button>
+            <button class="game-btn btn-clear" id="clearBtn">🗑️ 重新來過</button>
+            <button class="game-btn btn-new" id="newBtn">🆕 再畫一個！</button>
+        </div>
+    </div>
+
+    <!-- Message Popup -->
+    <div class="message-popup" id="messagePopup">
+        <span class="emoji">🎉</span>
+        <h2>太棒了！</h2>
+        <p>你的漢堡完成囉！<br>看起來超級美味！</p>
+    </div>
+
+    <!-- Celebration Container -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        // Canvas setup
+        const canvas = document.getElementById('sauceCanvas');
+        const ctx = canvas.getContext('2d');
+        const topBun = document.getElementById('topBun');
+        const finishBtn = document.getElementById('finishBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const newBtn = document.getElementById('newBtn');
+        const brushSizeSlider = document.getElementById('brushSize');
+        const sauceButtons = document.querySelectorAll('.sauce-btn');
+        const messagePopup = document.getElementById('messagePopup');
+        const celebration = document.getElementById('celebration');
+
+        let isDrawing = false;
+        let currentColor = '#DC143C';
+        let brushSize = 15;
+        let isFinished = false;
+
+        // Draw the bottom bun background
+        function drawBottomBun() {
+            // Bun base color
+            ctx.fillStyle = '#DEB887';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, canvas.width, canvas.height, [20, 20, 100, 100]);
+            ctx.fill();
+
+            // Lighter highlight on top
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+            gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.1)');
+            gradient.addColorStop(1, 'rgba(139, 69, 19, 0.2)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, canvas.width, canvas.height, [20, 20, 100, 100]);
+            ctx.fill();
+        }
+
+        // Initialize canvas
+        drawBottomBun();
+
+        // Get position from event
+        function getPosition(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            if (e.touches) {
+                return {
+                    x: (e.touches[0].clientX - rect.left) * scaleX,
+                    y: (e.touches[0].clientY - rect.top) * scaleY
+                };
+            }
+            return {
+                x: (e.clientX - rect.left) * scaleX,
+                y: (e.clientY - rect.top) * scaleY
+            };
+        }
+
+        // Draw sauce blob
+        function drawSauce(x, y) {
+            if (isFinished) return;
+
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Add slight glossy effect
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.beginPath();
+            ctx.arc(x - brushSize / 6, y - brushSize / 6, brushSize / 6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Mouse events
+        canvas.addEventListener('mousedown', (e) => {
+            if (isFinished) return;
+            isDrawing = true;
+            const pos = getPosition(e);
+            drawSauce(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing || isFinished) return;
+            const pos = getPosition(e);
+            drawSauce(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+        // Touch events
+        canvas.addEventListener('touchstart', (e) => {
+            if (isFinished) return;
+            e.preventDefault();
+            isDrawing = true;
+            const pos = getPosition(e);
+            drawSauce(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!isDrawing || isFinished) return;
+            e.preventDefault();
+            const pos = getPosition(e);
+            drawSauce(pos.x, pos.y);
+        });
+
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        // Sauce color selection
+        sauceButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (isFinished) return;
+                sauceButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentColor = btn.dataset.color;
+            });
+        });
+
+        // Brush size
+        brushSizeSlider.addEventListener('input', (e) => {
+            brushSize = parseInt(e.target.value);
+        });
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#F38181', '#AA96DA'];
+            const shapes = ['circle', 'square', 'triangle'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    if (shape === 'circle') {
+                        confetti.style.borderRadius = '50%';
+                    } else if (shape === 'triangle') {
+                        confetti.style.width = '0';
+                        confetti.style.height = '0';
+                        confetti.style.background = 'transparent';
+                        confetti.style.borderLeft = '8px solid transparent';
+                        confetti.style.borderRight = '8px solid transparent';
+                        confetti.style.borderBottom = '15px solid ' + colors[Math.floor(Math.random() * colors.length)];
+                    }
+
+                    celebration.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Finish button - close the burger
+        finishBtn.addEventListener('click', () => {
+            if (isFinished) return;
+            isFinished = true;
+
+            // Animate top bun closing
+            topBun.classList.add('closed');
+
+            // Show celebration after animation
+            setTimeout(() => {
+                createConfetti();
+                messagePopup.classList.add('show');
+                newBtn.classList.add('show');
+                finishBtn.style.display = 'none';
+            }, 1000);
+        });
+
+        // Clear button
+        clearBtn.addEventListener('click', () => {
+            if (isFinished) {
+                // Reset everything
+                topBun.classList.remove('closed');
+                messagePopup.classList.remove('show');
+                newBtn.classList.remove('show');
+                finishBtn.style.display = 'inline-block';
+                isFinished = false;
+            }
+
+            // Clear and redraw bottom bun
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawBottomBun();
+        });
+
+        // New burger button
+        newBtn.addEventListener('click', () => {
+            topBun.classList.remove('closed');
+            messagePopup.classList.remove('show');
+            newBtn.classList.remove('show');
+            finishBtn.style.display = 'inline-block';
+            isFinished = false;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawBottomBun();
+        });
+
+        // Hide popup when clicking outside
+        messagePopup.addEventListener('click', () => {
+            messagePopup.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
